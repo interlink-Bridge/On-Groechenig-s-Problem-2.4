@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools}
+\usepackage[margin=27mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\hypersetup{pdftitle={A two-sided alternation criterion for infinite totally positive matrices and automatic exponential localization},pdfauthor={Alexanja Senke},pdfsubject={Submission candidate on Groechenig Problem 2.4},pdfkeywords={total positivity, invertibility, alternating sequences, exponential decay}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lI}{\ell^\infty}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\diag}{diag}
+\title[Two-sided alternation for infinite TP matrices]{A two-sided alternation criterion for infinite totally positive matrices\\and automatic exponential localization}
+\author{Alexanja Senke}
+\address{Independent researcher, Schacht-Audorf, Germany}
+\email{alexanjagt5s@proton.me}
+\thanks{Independent researcher, Schacht-Audorf, Germany. Corresponding author: Alexanja Senke, \href{mailto:alexanjagt5s@proton.me}{alexanjagt5s@proton.me}. ORCID: \href{https://orcid.org/0009-0005-7785-9846}{0009-0005-7785-9846}.}
+\date{1 December 2026 --- Submission candidate, v1.2}
+\subjclass[2020]{15B48, 47A05, 47B37, 65F35}
+\keywords{Total positivity, infinite matrices, alternating sequences, invertibility, exponential localization, local certificates}
+\begin{document}
+\begin{abstract}
+For a totally positive matrix $A$ defining a bounded operator on $\ell^\infty$, we give additional conditions that upgrade surjectivity to bounded invertibility. We first prove that a uniformly alternating image forces uniform column summability and quantitative control of the mass of small entries in each column. Applying these estimates in both directions yields increasing pivot paths with entries bounded away from zero. An iteration using minors of order two then gives exponential off-diagonal localization, and a weighted $\ell^1$ estimate excludes bounded kernel vectors. Consequently, $A$ is invertible if and only if both $A$ and its matrix transpose are surjective on the corresponding spaces of bounded sequences. Equivalently, two uniformly alternating images characterize invertibility, without a prior band or localization assumption. The same iteration proves exponential decay of invertible totally positive matrices and their inverses. We also give a summable one-vector alternative, a quantitative local linear feasibility criterion for matrices with known first-moment bounds, and a finite-information obstruction to unrestricted terminating decision procedures. These results address the structural and verification aspects of Gr\"ochenig's Problem 2.4 and the decay question recorded by de Boor, Jia and Pinkus.
+\end{abstract}
+\maketitle
+\section{Setting and main result}
+Gr\"ochenig's Problem~2.4 \cite[Section 2]{G} asks for supplementary, efficient conditions upgrading surjectivity of an infinite totally positive matrix to invertibility. The classical alternating-image theorem \cite{BFP} establishes surjectivity, not injectivity (see also \cite{Demko} for structured matrices). The present argument uses the order of the rows and columns to control the transpose and then excludes a bounded kernel vector by a weighted $\ell^1$ estimate.
+
+Throughout, $I$ and $J$ are nonempty integer intervals; the principal cases are $\N$ and $\Z$. We use real sequences (the conclusions for complex sequences follow by complexification). Total positivity (TP) means that every finite minor, with both index lists in increasing order, is nonnegative. We use TP$_2$ for the condition restricted to minors of orders one and two. A bounded matrix operator $A:\ell^\infty(J)\to\ell^\infty(I)$ is understood to act by its absolutely summable rows. For a TP matrix its norm is
+\begin{equation}\label{row}
+ M=\norm{A}_{\infty\to\infty}=\sup_{i\in I}\sum_{j\in J}a_{ij}.
+\end{equation}
+Write $D_I=\diag((-1)^i)_{i\in I}$ and similarly $D_J$. The symbol $A^T$ denotes the matrix transpose, not the Banach adjoint on $(\ell^\infty)^*$.
+
+\begin{theorem}[Two-sided alternation criterion]\label{main}
+Let $A:\ell^\infty(J)\to\ell^\infty(I)$ be a bounded TP matrix operator. The following statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $A$ is boundedly invertible.
+\item $A$ and $A^T$ are bounded, surjective matrix operators on the corresponding $\ell^\infty$ spaces.
+\item There exist $x\in\ell^\infty(J)$, $z\in\ell^\infty(I)$ and $\alpha,\beta>0$ such that
+\begin{equation}\label{two}
+ D_I Ax\ge\alpha\one,\qquad D_J A^Tz\ge\beta\one.
+\end{equation}
+\end{enumerate}
+In (iii), the first inequality alone ensures that $A^T$ is a bounded matrix operator, so the second is well defined. Under these conditions,
+\begin{equation}\label{normbound}
+ \norm{A^{-1}}_{\infty\to\infty}\le \norm{x}_\infty/\alpha.
+\end{equation}
+After identifying the index intervals by translation, both $A$ and $A^{-1}$ have exponential off-diagonal decay.
+\end{theorem}
+
+The main theorem is a structural equivalence. Its additional condition is a second alternating image rather than an a priori assumption on a kernel, a Fredholm index, or a full inverse. The verification procedure and its limitations are given in Section~\ref{sec:local}.
+
+\section{Positive pivot paths and localization}
+\begin{lemma}[Alternation controls column mass]\label{mass}
+Let $B=(b_{ij})$ be TP$_2$ on integer intervals, with row sums bounded by $M$. Suppose $Bu=u'$ for some bounded $u$ with $(-1)^i u'_i\ge\alpha>0$. Put $X=\norm{u}_\infty$, $m=\alpha/X$, $\delta=m/M$, and $C_0=2+4/\delta$. Then
+\begin{equation}\label{massbounds}
+ \sup_j\sum_i b_{ij}\le 2MC_0,\qquad
+ \sup_j\sum_{i:0<b_{ij}\le t}b_{ij}\le \frac{8MC_0}{m}t\quad(0<t\le m/2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every row sum is at least $m$. Fix a column $j$. Its positive support is an interval: if $b_{ij},b_{\ell j}>0$ with $i<k<\ell$ and $b_{kj}=0$, then any positive entry $b_{kh}$ with $h<j$ contradicts the minor on rows $i,k$ and columns $h,j$, while $h>j$ contradicts the minor on rows $k,\ell$ and columns $j,h$. The row sum at $k$ cannot vanish.
+
+On the positive support write $a_i=b_{ij}$ and
+\[
+ U_i=\sum_{h<j}\frac{b_{ih}}{a_i},\qquad
+ V_i=\sum_{h>j}\frac{b_{ih}}{a_i},\qquad W_i=1+U_i+V_i.
+\]
+The order-two minors imply that each ratio with $h<j$ is nonincreasing in $i$, and each ratio with $h>j$ is nondecreasing. Thus $U_i$ decreases and $V_i$ increases in the weak sense. The alternating values $u'_i/a_i$ at consecutive indices have opposite signs. Subtract the normalized row equations (the coefficient of $u_j$ cancels) and use the monotonicity of the ratios to obtain
+\[
+ \delta(W_i+W_{i+1})\le \frac{m}{a_i}+\frac{m}{a_{i+1}}
+ \le U_i-U_{i+1}+V_{i+1}-V_i.
+\]
+The first inequality uses $a_i W_i\le M$; the second follows from the margin and the bound $X$ on $u$. All sums converge absolutely.
+
+Set $H_i=1+\max(U_i,V_i)$; then $H_i\le W_i\le2H_i$. Split the support into the initial segment $U_i\ge V_i$ and its complement. On the first segment $H_i$ is nonincreasing; on the second it is nondecreasing. For any integer $n\ge0$, the indices on either segment with $2^n\le H_i<2^{n+1}$ form an interval. Within such an interval each consecutive pair contributes at least $2\delta 2^n$ to the last displayed inequality. The sum of the right-hand sides telescopes to at most $2\cdot2^{n+1}$. Hence each interval has at most $1+2/\delta$ indices, including for an infinite interval by applying the estimate to its finite subintervals. Across both segments the count is at most $C_0$.
+
+Since $a_i\le M/W_i\le M/H_i$, summing over all dyadic levels gives the first bound in \eqref{massbounds}. If $a_i\le t$, then $a_i W_i\ge m$ implies $H_i\ge m/(2t)$. Such entries occupy only levels $n\ge\lfloor\log_2(m/(2t))\rfloor$. The corresponding geometric sum is at most $8t/m$, which proves the second bound.
+\end{proof}
+
+\begin{corollary}[Automatic column summability]\label{columns}
+Every bounded surjective TP matrix on $\ell^\infty$ has uniformly summable columns and a bounded matrix transpose on $\ell^\infty$. If an alternating witness is supplied, the first bound in \eqref{massbounds} gives an explicit transpose norm bound.
+\end{corollary}
+\begin{proof}Surjectivity supplies a bounded preimage of the alternating sign sequence; apply Lemma~\ref{mass}.\end{proof}
+
+\begin{lemma}[Uniform pivot paths from two witnesses]\label{pivot}
+Suppose $A$ and $A^T$ are bounded TP matrix operators and both have uniformly alternating bounded images. Then there are strictly increasing maps $\phi:I\to J$ and $\psi:J\to I$ with
+\[
+ a_{i,\phi(i)}\ge c,\qquad a_{\psi(j),j}\ge c
+\]
+for a common constant $c>0$.
+\end{lemma}
+\begin{proof}
+Write $M=\norm{A}_\infty$. By the alternating-image theorem \cite[Theorem 1 and Corollary 1]{BFP}, $A$ is onto. Its preadjoint $A^T:\ell^1(I)\to\ell^1(J)$ is bounded by the row-sum bound, and the dual pairing and open mapping theorem imply
+\[
+ \norm{A^Tv}_1\ge b\norm{v}_1\quad(v\in\ell^1(I))
+\]
+for some $b>0$. In particular $b=\alpha/\norm{x}_\infty$ is admissible for an alternating witness of margin $\alpha$, by the norm estimate of the cited theorem.
+
+Apply the small-entry estimate in Lemma~\ref{mass} to $B=A^T$. It bounds the row sums of the entries of $A$ that are positive and at most $t$ by a constant times $t$, uniformly in the row. For example, writing $M_T,m_T,C_T$ for the constants $M,m,C_0$ of Lemma~\ref{mass} for $A^T$, choose $0<t\le\min\{m_T/2,bm_T/(16M_TC_T)\}$. Set $A^{(t)}_{ij}=a_{ij}$ when $a_{ij}\ge t$ and zero otherwise. Then $\norm{A-A^{(t)}}_\infty<b$, and hence $(A^{(t)})^T$ is bounded below on $\ell^1(I)$. No total positivity of the truncated matrix is required.
+
+For any finite row set $F$, the union of retained column indices is finite, by the row-sum bound. The corresponding rectangular submatrix of $A^{(t)}$ has full row rank, by the lower bound on its transpose restricted to vectors supported on $F$. It has a nonsingular square minor. Expanding its determinant gives a matching of the rows of $F$ to distinct columns $K$ with matched entries at least $t$.
+
+We show that the increasing matching of the same row and column sets has all its entries at least $t^3/M^2$. List rows and columns in increasing order and use positions $1,\ldots,s$; denote the original matching by a permutation $\pi$. If $\pi(i)=i$, the claim is immediate. Suppose $\pi(i)<i$, and let $\ell=\pi^{-1}(i)$. If $\ell<i$, the crossing of the matches at $\ell,i$ and the TP$_2$ inequality give $a_{i,j_i}\ge t^2/M$ (here the row index is expressed in position notation). If $\ell>i$, there exists $k<i$ with $\pi(k)>i$: among columns with position less than $i$, one is already matched to row $i$, while column $i$ is matched to $\ell$. First use the crossing at $k,i$ to get $a_{i,j_{\pi(k)}}\ge t^2/M$. Then use the crossing between this entry and $a_{\ell,j_i}\ge t$ to obtain $a_{i,j_i}\ge t^3/M^2$. Reversing both orders handles $\pi(i)>i$. These arguments use minors of the original matrix $A$, and all their other entries are bounded by $M$.
+
+Exhaust $I$ by finite intervals. For each fixed row, only finitely many columns have entry at least $t^3/M^2$. Diagonal extraction therefore produces an increasing matching on all of $I$, with that uniform positive lower bound. Apply the same argument to $A^T$ to obtain the other path, and take the smaller of the two bounds.
+\end{proof}
+
+\begin{lemma}[Pivot-path half-life]\label{decay}
+Let $A$ be TP$_2$, with row sums bounded by $M$, and suppose a strictly increasing pivot path $\phi:I\to J$ satisfies $a_{i,\phi(i)}\ge c>0$. Put
+\begin{equation}\label{N}
+ N=\max\{1,\lceil 2M^2/c^2\rceil\}.
+\end{equation}
+Whenever $i+N\in I$ and $j\ge\phi(i+N)$,
+\begin{equation}\label{half}
+ a_{ij}\le\tfrac12 a_{i+N,j}.
+\end{equation}
+The reflected inequality holds if $i-N\in I$ and $j\le\phi(i-N)$. Consequently
+\begin{equation}\label{colbound}
+ \sup_{j\in J}\sum_{i\in I}a_{ij}\le4MN.
+\end{equation}
+If $I=J$ and $\sup_i|\phi(i)-i|\le K<\infty$, then
+\begin{equation}\label{exp}
+ a_{ij}\le 2M\,2^{K/N}\exp[-(\log 2)|i-j|/N].
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $1\le k<N$ the minor on rows $i,i+k$ and columns $\phi(i+k),\phi(i+N)$ yields
+\[
+ c\,a_{i,\phi(i+N)}\le M\,a_{i,\phi(i+k)}.
+\]
+For $k=N$ the same inequality holds trivially since $c\le M$. Summing over the $N$ distinct columns gives $a_{i,\phi(i+N)}\le M^2/(cN)\le c/2$. Apply TP$_2$ to rows $i,i+N$ and columns $\phi(i+N),j$ (or use equality if the columns coincide):
+\[
+ a_{ij}a_{i+N,\phi(i+N)}\le a_{i,\phi(i+N)}a_{i+N,j}.
+\]
+The pivot lower bound gives \eqref{half}. Reverse both row and column orders for the opposite inequality.
+
+For fixed $j$, the rows with $\phi(i)\le j$ form an initial segment; those with $\phi(i)>j$ form a final segment. If an initial segment is nonempty, it has a last row $k$ whenever $I$ extends infinitely to the right, since a strictly increasing integer-valued path is unbounded in that direction. In the finite or endpoint cases the assertion also holds. Iteration toward $k$ gives
+\[
+ a_{ij}\le M2^{-\lfloor(k-i)/N\rfloor}\qquad(i\le k).
+\]
+Summing over blocks of at most $N$ rows bounds that segment by $2MN$. The final segment is handled by the reflected inequality, using its first row. If either segment is empty, the other still has its required endpoint, by the same strict-increase argument. This proves \eqref{colbound}.
+
+For \eqref{exp}, if $j-i>K$, take $n=\lfloor(j-i-K)/N\rfloor$. For $1\le l\le n$, $i+lN\in I$ and $\phi(i+lN)\le i+lN+K\le j$. Repeated use of \eqref{half} gives $a_{ij}\le M2^{-n}$. Reflection handles $i-j>K$. The bound $a_{ij}\le M$ handles the remaining entries.
+\end{proof}
+
+\begin{lemma}[Two pivot paths have bounded displacement]\label{twopivots}
+Suppose $A$ is TP$_2$ and has bounded row and column sums. If there are strictly increasing pivot maps $\phi:I\to J$ and $\psi:J\to I$ with
+\[
+ a_{i,\phi(i)}\ge c,\qquad a_{\psi(j),j}\ge c>0,
+\]
+then the two intervals can be identified by translation, and after that identification both pivot displacements are bounded.
+\end{lemma}
+\begin{proof}
+For finite intervals the two injections force equal size. For infinite integer intervals, two increasing injections exclude distinct order types: a bilateral interval cannot embed increasingly in a one-sided interval, and oppositely oriented one-sided intervals cannot embed increasingly into each other. Intervals of the same type differ by a translation; hence assume $I=J$.
+
+Let $M_*=\max(\norm{A}_\infty,\norm{A^T}_\infty)$ and $l=\psi(\phi(i))$. If $i<k<l$, the minor on rows $k,l$ and columns $\phi(i),\phi(k)$ gives
+\[
+ a_{k,\phi(i)}a_{l,\phi(k)}\ge a_{k,\phi(k)}a_{l,\phi(i)}\ge c^2.
+\]
+Thus $a_{k,\phi(i)}\ge c^2/M_*$. When $l<k<i$, the minor on rows $l,k$ and columns $\phi(k),\phi(i)$ gives the same conclusion. Summing in column $\phi(i)$ proves
+\begin{equation}\label{composition}
+ |\psi(\phi(i))-i|\le1+M_*^2/c^2=:K_0.
+\end{equation}
+Set $f(i)=\phi(i)-i$ and $g(j)=\psi(j)-j$. Both are nondecreasing. Their sum $f(i)+g(\phi(i))$ equals the displacement in \eqref{composition}. For $i_1<i_2$, each of its two increments is nonnegative; hence $0\le f(i_2)-f(i_1)\le2K_0$. Fixing one index proves boundedness of $f$. Interchanging the roles of the paths proves boundedness of $g$.
+\end{proof}
+
+\section{Proof of the main theorem}
+\begin{proof}[Proof of Theorem~\ref{main}]
+\textup{(iii)$\Rightarrow$(ii).} The classical surjectivity theorem \cite[Theorem 1 and Corollary 1]{BFP} applies to $A$ by the first condition in \eqref{two}. Corollary~\ref{columns} supplies boundedness of $A^T$, which is TP by transposition. The same surjectivity theorem applied to $A^T$ and the second witness gives (ii).
+
+\textup{(ii)$\Rightarrow$(i).} Surjectivity of each operator supplies a bounded preimage of its alternating sign sequence. Apply Lemma~\ref{pivot} to the two resulting witnesses. Lemmas~\ref{twopivots} and \ref{decay} show, after translation, that $I=J$ and $a_{ij}\le C e^{-\gamma|i-j|}$ for some $C,\gamma>0$. Since the columns of $A$ are uniformly summable, the same matrix acts boundedly on $\ell^1$, with Banach adjoint the matrix transpose on $\ell^\infty$. Absolute convergence of the pairings justifies this identification. By surjectivity of this adjoint, the open mapping theorem gives $b>0$ with
+\begin{equation}\label{below}
+ \norm{Av}_1\ge b\norm{v}_1\qquad(v\in\ell^1).
+\end{equation}
+Indeed, every norm-one functional on $\ell^1$ has a preimage under $A^T$ of norm bounded by one common constant; testing against a norming functional gives \eqref{below}.
+
+Suppose $Ax=0$ for some bounded $x$. Fix $0<t<\gamma$, let $p_j=e^{-t|j|}$ and $v_j=p_jx_j$. Then $v\in\ell^1$ and
+\[
+ (Av)_i=\sum_j a_{ij}(p_j-p_i)x_j.
+\]
+As $|p_i/p_j-1|\le e^{t|i-j|}-1$, Tonelli's theorem gives
+\[
+ \norm{Av}_1\le C\sum_{k\in\Z}e^{-\gamma|k|}(e^{t|k|}-1)\norm{v}_1.
+\]
+The coefficient tends to zero as $t\downarrow0$ by dominated convergence (take $t\le\gamma/2$). Choose it smaller than $b$. Equation \eqref{below} implies $v=0$, so $x=0$. Thus $A$ is injective and, by assumption, surjective. Its inverse is bounded by the bounded inverse theorem.
+
+\textup{(i)$\Rightarrow$(ii).} For finite intervals invertibility forces equal cardinalities; identify them by translation. The standard finite TP inverse-minor identity (Jacobi's complementary minor identity), together with \cite[Lemma 1 and its corollary, p.~45]{BJP}, gives the checkerboard inverse and diagonal estimates used below. For nonfinite intervals the main-diagonal theorem \cite[Theorem 1 and Corollaries 1--2, pp.~44--46]{BJP} ensures that $J=I+r$ for an integer $r$ and
+\[
+ a_{i,i+r}\,(A^{-1})_{i+r,i}\ge1,\qquad
+ a_{i,i+r}\ge\norm{A^{-1}}_\infty^{-1}.
+\]
+It also shows that the matrix $C_{ij}=(-1)^{i+j}(A^{-1})_{i+r,j}$ on $I\times I$ is TP and defines a bounded matrix operator. In particular $C_{ii}\ge1/M$. Apply Lemma~\ref{decay} to $A$ along its main diagonal and to $C$ along its ordinary diagonal. Both matrices, and hence $A$ and $A^{-1}$ after translation, have exponential decay. Their transposes are bounded by absolute column summability. Transposing the matrix identities for the inverse gives $A^T(A^{-1})^T=I$ and $(A^{-1})^TA^T=I$, on the appropriate spaces; absolute summability and bounded row/column sums justify both products. This gives (ii).
+
+Finally (ii) implies (iii) by solving the two equations with the alternating sign sequences as right-hand sides. The quantitative bound \eqref{normbound} is the norm estimate of \cite[Theorem 1]{BFP}: each $v\in\ell^\infty(I)$ has a preimage with norm at most $\norm{x}_\infty\norm{v}_\infty/\alpha$, which is unique by injectivity.
+\end{proof}
+
+\begin{corollary}[Exponential decay for invertible TP matrices]\label{oldquestion}
+An invertible TP matrix and its inverse satisfy exponential estimates away from their respective main diagonals. In particular, in the coordinates of the main diagonal, the decay rate for $A$ may be taken to be $(\log2)/\lceil2\kappa(A)^2\rceil$, where $\kappa(A)=\norm{A}_\infty\norm{A^{-1}}_\infty$.
+\end{corollary}
+\begin{proof}
+Use $c=\norm{A^{-1}}_\infty^{-1}$ in Lemma~\ref{decay}. For the inverse use the checkerboard matrix $C$ in the preceding proof, with its positive diagonal lower bound $1/M$.
+\end{proof}
+
+This provides an affirmative proof of the decay statement asked about in \cite[p.~52]{BJP}. It is a mathematical consequence of their main-diagonal theorem and the TP$_2$ iteration; no claim that this is the first such proof in the subsequent literature is made.
+
+\begin{corollary}
+A bounded symmetric TP matrix on $\ell^\infty$ is invertible whenever it is surjective.
+\end{corollary}
+\begin{proof}Symmetry identifies the two matrix operators in Theorem~\ref{main}(ii).\end{proof}
+
+\section{A summable one-vector alternative}
+A summable one-vector criterion can also be obtained independently of the localization step in Lemma~\ref{twopivots}.
+\begin{theorem}\label{onevector}
+Suppose $A$ is bounded, TP and surjective on the indicated $\ell^\infty$ spaces. Fix $w\in\ell^1(J)$ with $(-1)^jw_j>0$ at every index. Then $A$ is invertible if and only if $A^Ty=w$ for some $y\in\ell^1(I)$. Equivalently, it suffices that $A^T$ maps a summable vector to any strictly alternating, nowhere-zero sequence.
+\end{theorem}
+\begin{proof}
+Let $T=A^T:\ell^1(I)\to\ell^1(J)$. The row-sum bound for $A$ proves boundedness of $T$ on finitely supported sequences. In detail, for $y\in\ell^1(I)$ and any finite set $F\subset I$, Tonelli's theorem gives
+\[
+ \sum_{j\in J}\sum_{i\notin F}a_{ij}|y_i|\le M\sum_{i\notin F}|y_i|\longrightarrow0
+\]
+as $F$ exhausts $I$. Thus $T$ extends as the actual matrix transpose on $\ell^1$, and the bound $\sum_{i,j}a_{ij}|y_i||x_j|\le M\norm{y}_1\norm{x}_\infty$ justifies the dual pairing $T^*=A$. Surjectivity of $A$ implies that $T$ is bounded below, as in \eqref{below}, and therefore has closed range. Corollary~\ref{columns} shows that each column of $A$ is in $\ell^1(I)\subset c_0(I)$. Thus the rows of $T$ belong to $c_0(I)$. If $Ty=w$, apply \cite[Theorem 1]{BFP} with the absolute sequence space $S=c_0(I)$ and $S^*=\ell^1(I)$. Every sequence $v$ with $\sup_j|v_j/w_j|<\infty$ belongs to $\ran T$, in particular every finitely supported $v$. Closedness of $\ran T$ then yields $\ran T=\ell^1(J)$. Hence $\ker A=(\ran T)^\perp=\{0\}$. Conversely, if $A$ is invertible, $\ran T$ is closed by surjectivity of $A$ and dense by injectivity of $A$, so $T$ is onto. The argument for any strictly alternating image is identical after a global change of sign, if needed.
+\end{proof}
+
+\section{Local verification with a quantitative error}\label{sec:local}
+Theorem~\ref{main} reduces the test to two systems of linear inequalities. We now make the local verification precise. In this section take $I=J=\Z$ (or a common one-sided interval, with the endpoint modification below). Let $B$ be either $A$ or $A^T$, and suppose a certified first moment is available:
+\begin{equation}\label{moment}
+ H_B=\sup_i\sum_j |i-j|\,|b_{ij}|<\infty.
+\end{equation}
+Such a moment follows from invertibility by Corollary~\ref{oldquestion}, but a certificate using the next result must obtain a bound independently of the conclusion (for example from a known band or entry envelope).
+
+\begin{proposition}[Local witness gluing]\label{glue}
+Let $L,R$ be nonnegative integers and $Z_0,\beta_0>0$. For every $k\in\Z$, suppose a vector $z^{(k)}$ supported on $[k-L-R,k+L+R]$ satisfies
+\begin{equation}\label{lp}
+ \norm{z^{(k)}}_\infty\le Z_0,\qquad
+ (-1)^i(Bz^{(k)})_i\ge\beta_0\quad (|i-k|\le L).
+\end{equation}
+Then the vector
+\begin{equation}\label{avg}
+ z_j=(2L+1)^{-1}\sum_{|k-j|\le L}z^{(k)}_j
+\end{equation}
+satisfies $\norm{z}_\infty\le Z_0$ and
+\begin{equation}\label{glueerror}
+ (-1)^i(Bz)_i\ge\beta_0-\frac{2Z_0H_B}{2L+1}\qquad(i\in\Z).
+\end{equation}
+Consequently a uniform certificate with $2L+1>2Z_0H_B/\beta_0$ gives a global alternating witness.
+\end{proposition}
+\begin{proof}
+Let $K_i=\{k:|k-i|\le L\}$. Then $|K_i\triangle K_j|\le2|i-j|$. Averaging the inequalities in \eqref{lp} over $K_i$ gives a lower bound $\beta_0$. Replacing $K_i$ by $K_j$ inside the sum defining $(Bz)_i$ changes it by at most
+\[
+ \frac{Z_0}{2L+1}\sum_j |b_{ij}|\,|K_i\triangle K_j|
+ \le\frac{2Z_0H_B}{2L+1}.
+\]
+All interchanges are justified by absolute row summability and bounded witnesses. This proves the claim.
+\end{proof}
+
+\begin{remark}[Necessity and endpoints]
+If a global witness has norm at most $Z_0$ and margin $\beta>0$, truncating it to $[k-L-R,k+L+R]$ costs at most $Z_0H_B/(R+1)$ in each tested row (by the first-moment bound, since $|i-j|\ge R+1$ for every omitted column $j$). Hence \eqref{lp} holds with $\beta_0=\beta/2$ for sufficiently large $R$, uniformly in $k$. Choose $L$ large enough for \eqref{glueerror}. Thus on the class with known finite moments for both $A$ and $A^T$, the existence of these uniform local certificates in both directions is necessary and sufficient for invertibility. On a one-sided interval, retain the same set of integer window centers $k\in\Z$ and intersect all row and column windows with the interval. Empty row windows impose no constraints. The sets $K_i$ in the proof are unchanged, so the same estimate holds, including at the endpoint.
+\end{remark}
+
+Each problem \eqref{lp} is a finite linear feasibility problem with at most $2(L+R)+1$ variables and $2L+1$ row inequalities, besides the box constraints. For a matrix with known bandwidth $b$, take $R\ge b$ for an exact local truncation and $H_B\le b\norm{B}_\infty$. In particular, if the alternating signs themselves are used as the witnesses, it suffices to check
+\begin{equation}\label{easy}
+ \inf_i\sum_j(-1)^{i+j}a_{ij}>0,
+ \qquad \inf_j\sum_i(-1)^{i+j}a_{ij}>0.
+\end{equation}
+For banded matrices these signed sums require $O(b+1)$ operations per index. This is a sufficient test, not a necessary test with that fixed witness.
+
+\begin{remark}[A certificate beyond fixed signed sums]
+Let $(Sx)_i=x_{i+1}$ on $\Z$, and let $D_0=\diag(d_i)$, where $d_i=1$ for even $i$ and $d_i=3$ for odd $i$. The matrix $A=D_0(I+\tfrac12 S)$ is TP: every nonzero term in an ordered minor of the upper bidiagonal factor comes from the order-preserving matching, and multiplication by a positive diagonal preserves the signs of minors. For the alternating sign sequence $s_i=(-1)^i$, the signed column sums are
+\[
+ s_j(A^Ts)_j=d_j-\tfrac12 d_{j-1},
+\]
+which equal $-1/2$ at even indices. Thus the fixed-witness test \eqref{easy} fails. Nevertheless, choosing $x=s$ and $z=D_0^{-1}s$ gives $s_i(Ax)_i=d_i/2\ge1/2$ and $s_j(A^Tz)_j=1/2$. Theorem~\ref{main} certifies invertibility and $\norm{A^{-1}}_\infty\le2$. This illustrates why allowing different witnesses is material, even for a periodic bidiagonal matrix.
+\end{remark}
+
+For bilateral matrices satisfying $b_{i+p,j+p}=b_{ij}$ for a fixed positive integer $p$, the windows in \eqref{lp} have only $p$ distinct classes: translating the variables and, if necessary, changing their sign by $(-1)^p$ preserves the inequalities. If a valid moment bound is supplied, at most $2p$ local feasibility checks suffice for the two directions for chosen parameters $L,R,Z_0,\beta_0$. With exact periodicity and finite bandwidth, the simpler test \eqref{easy} also has finitely many distinct sums. For arbitrary nonperiodic input, \eqref{lp} is a uniform family of finite problems, not a finite global computation. This distinction is essential.
+
+\section{A finite-information obstruction}
+\begin{proposition}\label{nogo}
+There is no universally terminating, always correct deterministic decision procedure for invertibility of a bounded surjective bi-infinite TP matrix that obtains information about its input solely by querying finitely many individual entries.
+\end{proposition}
+\begin{proof}
+For $N\in\Z$ define $S_N$ by
+\[
+ (S_Nx)_i=\begin{cases}x_i,&i<N,\\x_{i+1},&i\ge N.\end{cases}
+\]
+This is a row-selected identity matrix with an increasing column map. Every finite minor is either zero or one; it is TP. It is surjective and $\ker S_N=\operatorname{span}\{e_N\}$. On the identity matrix a terminating deterministic test inspects only finitely many entries. Choose $N$ larger than every inspected row index. The test receives exactly the same answers for $S_N$, including under adaptive querying, and therefore produces the same verdict despite the different invertibility status.
+\end{proof}
+The example even has a fixed bandwidth of one. A global promise such as periodicity, a tail description, or a separately verified uniform margin can therefore be material to a finite certificate. The obstruction does not rule out efficient methods for structured classes or additional information models.
+
+\section{Scope and verification boundary}
+Theorem~\ref{main} answers the structural portion of Problem~2.4 by a necessary and sufficient two-sided condition. Section~\ref{sec:local} supplies an explicit quantitative way to verify that condition in localized classes, while Proposition~\ref{nogo} limits unrestricted finite-entry algorithms. The order-two localization proof is independent of the particular origin of the matrix (sampling, splines, or otherwise). We do not assert that the criterion automatically proves the sampling applications mentioned in \cite{G}; each application still needs its two witnesses or a sufficient substitute. No claims concerning sharp Gaussian double-grid asymptotics or Problem~4.12 are made here.
+
+The two cited 1982 papers supply the alternating-image and invertible main-diagonal inputs. The column-mass estimate, two-witness pivot construction, half-life iteration, weighted kernel exclusion, and local gluing estimate are proved here. The extent of overlap with subsequent literature, in particular on exponential localization and transpose criteria, is a separate priority question. No claim of independent validation is made.
+
+\section*{Statements and Declarations}
+\textbf{Funding.} No external funding was received for this work.
+
+\textbf{Competing interests.} The author declares no competing interests.
+
+\textbf{Data availability.} No empirical datasets were generated or analysed in this theoretical study. All arguments and the illustrative example are contained in the article.
+
+\textbf{Use of AI-assisted tools.} OpenAI ChatGPT was used extensively in mathematical exploration, the development and adversarial examination of proof candidates, calculations, manuscript drafting and typesetting. The author is responsible for verifying the mathematical arguments, the accuracy of the references and the final approved manuscript. The tool is not an author and its output is not independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BFP} C. de Boor, S. Friedland and A. Pinkus, \emph{Inverses of infinite sign regular matrices}, Trans. Amer. Math. Soc. \textbf{274} (1982), 59--68. \href{https://doi.org/10.1090/S0002-9947-1982-0670918-7}{doi:10.1090/S0002-9947-1982-0670918-7}.
+\bibitem{BJP} C. de Boor, R. Jia and A. Pinkus, \emph{Structure of invertible (bi)infinite totally positive matrices}, Linear Algebra Appl. \textbf{47} (1982), 41--55. \href{https://doi.org/10.1016/0024-3795(82)90225-7}{doi:10.1016/0024-3795(82)90225-7}.
+\bibitem{Demko} S. Demko, \emph{Surjectivity and invertibility properties of totally positive matrices}, Linear Algebra Appl. \textbf{45} (1982), 13--20. \href{https://doi.org/10.1016/0024-3795(82)90206-3}{doi:10.1016/0024-3795(82)90206-3}. Related earlier work on structured surjectivity; not used as a proof input.
+\bibitem{G} K. Gr\"ochenig, \emph{Infinite totally positive matrices: some open problems}, Acta Sci. Math. (Szeged) (2026), published 17 August 2026. \href{https://doi.org/10.1007/s44146-026-00264-3}{doi:10.1007/s44146-026-00264-3}.
+\end{thebibliography}
+
+\bigskip
+\noindent\footnotesize\textit{Submission candidate, v1.2. Not peer reviewed. Author approval required before external release.}
+\end{document}
