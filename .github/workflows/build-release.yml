@@ -1,0 +1,67 @@
+name: Build preprint and publish GitHub Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install LaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils zip
+
+      - name: Build PDF
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=paper paper/main.tex
+          pdfinfo paper/main.pdf
+          pdfinfo paper/main.pdf | grep -Eq '^Pages:[[:space:]]+8$'
+          if grep -E 'LaTeX Warning: (Citation|Reference)|There were undefined references|Overfull|Underfull' paper/main.log; then
+            echo "Unresolved references or layout warnings found."
+            exit 1
+          fi
+
+      - name: Assemble release package
+        run: |
+          rm -rf dist
+          mkdir -p dist/package/paper dist/package/verification
+          cp README.md CITATION.cff LICENSE.txt Makefile CONTRIBUTING.md RELEASE_NOTES_v1.2.md ZENODO_METADATA.md dist/package/
+          cp paper/main.tex paper/main.pdf dist/package/paper/
+          cp verification/*.md dist/package/verification/
+          cp paper/main.pdf dist/main.pdf
+          cd dist/package
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          zip -qr ../problem-2.4-preprint-v1.2.zip .
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: problem-2.4-preprint-v1.2
+          path: |
+            dist/problem-2.4-preprint-v1.2.zip
+            dist/main.pdf
+            dist/package/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish or update GitHub Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view preprint-v1.2 >/dev/null 2>&1; then
+            gh release upload preprint-v1.2 dist/problem-2.4-preprint-v1.2.zip dist/main.pdf dist/package/SHA256SUMS.txt --clobber
+          else
+            gh release create preprint-v1.2 dist/problem-2.4-preprint-v1.2.zip dist/main.pdf dist/package/SHA256SUMS.txt --title "Preprint v1.2" --notes-file RELEASE_NOTES_v1.2.md --target "$GITHUB_SHA"
+          fi

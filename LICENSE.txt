@@ -1,0 +1,8 @@
+Copyright © 2026 Alexanja Senke. All rights reserved.
+
+No open-source or Creative Commons license is granted by this file. Public
+availability of this repository does not by itself grant permission to copy,
+modify, redistribute, or create derivative works, except as permitted by
+applicable law and the terms of the hosting platform.
+
+For permissions beyond those limited rights, contact the author.

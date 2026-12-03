@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the v1.2 preprint and identify the version consulted."
+title: "A Two-Sided Alternation Criterion for Infinite Totally Positive Matrices and Automatic Exponential Localization"
+type: article
+authors:
+  - family-names: Senke
+    given-names: Alexanja
+    affiliation: Independent researcher
+    orcid: "https://orcid.org/0009-0005-7785-9846"
+version: "1.2"
+abstract: >-
+  For a totally positive matrix defining a bounded operator on l-infinity,
+  the manuscript gives a two-sided alternation criterion for bounded
+  invertibility and proves exponential off-diagonal localization for the
+  matrix and its inverse. It also develops a summable one-vector alternative,
+  a quantitative local witness-gluing criterion under a known first-moment
+  bound, and a finite-information obstruction to unrestricted terminating
+  decision procedures. This is a preprint and has not been peer reviewed or
+  independently certified.
+keywords:
+  - total positivity
+  - infinite matrices
+  - alternating sequences
+  - invertibility
+  - exponential localization
+  - local certificates
+  - Gröchenig Problem 2.4
+repository-code: "https://github.com/interlink-Bridge/On-Groechenig-s-Problem-2.4"

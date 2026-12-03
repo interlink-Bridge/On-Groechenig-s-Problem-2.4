@@ -1,10 +1,10 @@
 \documentclass[11pt,a4paper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,mathtools}
-\usepackage[margin=27mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[margin=27mm,top=26mm,bottom=25mm]{geometry}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
 \usepackage{enumitem}
-\hypersetup{pdftitle={A two-sided alternation criterion for infinite totally positive matrices and automatic exponential localization},pdfauthor={Alexanja Senke},pdfsubject={Submission candidate on Groechenig Problem 2.4},pdfkeywords={total positivity, invertibility, alternating sequences, exponential decay}}
+\hypersetup{pdftitle={A two-sided alternation criterion for infinite totally positive matrices and automatic exponential localization},pdfauthor={Alexanja Senke},pdfsubject={Preprint v1.2 on Groechenig Problem 2.4; not peer reviewed; Zenodo DOI 10.5281/zenodo.24712476},pdfkeywords={total positivity, invertibility, alternating sequences, exponential decay}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -26,7 +26,7 @@
 \address{Independent researcher, Schacht-Audorf, Germany}
 \email{alexanjagt5s@proton.me}
 \thanks{Independent researcher, Schacht-Audorf, Germany. Corresponding author: Alexanja Senke, \href{mailto:alexanjagt5s@proton.me}{alexanjagt5s@proton.me}. ORCID: \href{https://orcid.org/0009-0005-7785-9846}{0009-0005-7785-9846}.}
-\date{1 December 2026 --- Submission candidate, v1.2}
+\date{1 December 2026 --- Preprint, v1.2}
 \subjclass[2020]{15B48, 47A05, 47B37, 65F35}
 \keywords{Total positivity, infinite matrices, alternating sequences, invertibility, exponential localization, local certificates}
 \begin{document}
@@ -34,6 +34,10 @@
 For a totally positive matrix $A$ defining a bounded operator on $\ell^\infty$, we give additional conditions that upgrade surjectivity to bounded invertibility. We first prove that a uniformly alternating image forces uniform column summability and quantitative control of the mass of small entries in each column. Applying these estimates in both directions yields increasing pivot paths with entries bounded away from zero. An iteration using minors of order two then gives exponential off-diagonal localization, and a weighted $\ell^1$ estimate excludes bounded kernel vectors. Consequently, $A$ is invertible if and only if both $A$ and its matrix transpose are surjective on the corresponding spaces of bounded sequences. Equivalently, two uniformly alternating images characterize invertibility, without a prior band or localization assumption. The same iteration proves exponential decay of invertible totally positive matrices and their inverses. We also give a summable one-vector alternative, a quantitative local linear feasibility criterion for matrices with known first-moment bounds, and a finite-information obstruction to unrestricted terminating decision procedures. These results address the structural and verification aspects of Gr\"ochenig's Problem 2.4 and the decay question recorded by de Boor, Jia and Pinkus.
 \end{abstract}
 \maketitle
+\noindent\textbf{Release and verification status.}
+This preprint is based on the corrected manuscript v1.2 of 1 December 2026. It replaces the earlier internal v1.0 and v1.1 proof candidates, including the correction of the pivot-path argument. It is intended for mathematical inspection and independent verification; it has not been peer reviewed or independently certified. No claim of worldwide novelty or priority over unidentified prior art is made. The sharp Gaussian double-grid asymptotic problem and Problem~4.12 are outside its scope.\\[2pt]
+\textbf{Zenodo version DOI:} \href{https://doi.org/10.5281/zenodo.24712476}{10.5281/zenodo.24712476}.
+\par\medskip
 \section{Setting and main result}
 Gr\"ochenig's Problem~2.4 \cite[Section 2]{G} asks for supplementary, efficient conditions upgrading surjectivity of an infinite totally positive matrix to invertibility. The classical alternating-image theorem \cite{BFP} establishes surjectivity, not injectivity (see also \cite{Demko} for structured matrices). The present argument uses the order of the rows and columns to control the transpose and then excludes a bounded kernel vector by a weighted $\ell^1$ estimate.
 
@@ -322,5 +326,5 @@ The two cited 1982 papers supply the alternating-image and invertible main-diago
 \end{thebibliography}
 
 \bigskip
-\noindent\footnotesize\textit{Submission candidate, v1.2. Not peer reviewed. Author approval required before external release.}
+\noindent\footnotesize\textit{Preprint v1.2. Not peer reviewed. Copyright \copyright\ 2026 Alexanja Senke.}
 \end{document}
